@@ -2,7 +2,7 @@
 
 An upload planner for people who post shorts and videos. It shows how many uploads are left today, tracks each one from idea to upload, and reminds you until they're done.
 
-**[Website and downloads](https://opsecbrowser.github.io/waveflow/)**
+**[Website and downloads](https://opsecbrowser.github.io/Waveflow/)**
 
 ![WaveFlow on a PC](docs/img/share.png)
 
@@ -10,7 +10,7 @@ An upload planner for people who post shorts and videos. It shows how many uploa
 | --- | --- | --- |
 | Windows | [WaveFlow-Setup.exe](https://github.com/OpsecBrowser/waveflow/releases/latest/download/WaveFlow-Setup.exe) | The app offers new versions and installs them |
 | Android 8+ | [WaveFlow.apk](https://github.com/OpsecBrowser/waveflow/releases/latest/download/WaveFlow.apk) | The app offers new versions, you confirm the install |
-| iPhone | [Web app](https://opsecbrowser.github.io/waveflow/app/): open in Safari, Share, Add to Home Screen | Updates itself |
+| iPhone | [Web app](https://opsecbrowser.github.io/Waveflow/app/): open in Safari, Share, Add to Home Screen | Updates itself |
 
 The iPhone version runs by itself. Reminders and PC sync need the Android or Windows app.
 
