@@ -1,0 +1,8 @@
+-dontobfuscate
+-optimizationpasses 3
+-dontwarn **
+-keepattributes *Annotation*,InnerClasses,EnclosingMethod
+-keep class app.uploadplanner.** { *; }
+-keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }
+-keepclassmembers enum * { public static **[] values(); public static ** valueOf(java.lang.String); }
+-keep,allowshrinking class com.google.zxing.** { *; }

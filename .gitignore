@@ -1,0 +1,12 @@
+# Keys and secrets
+android/release.p12
+android/key.env
+google_secret.go
+google-client.json
+google-token.json
+*.pem
+planner-*
+# Builds
+*.exe
+*.apk
+dist/

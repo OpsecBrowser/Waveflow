@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WaveFlow</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:#120d18;color:#f3e6d8;font:500 16px Inter,system-ui,sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:22px 18px 30px;background:#0d0912 radial-gradient(ellipse 120% 60% at 50% 0%,#2c1f3d 0%,#120d18 70%) fixed;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+.osd{width:100%;max-width:460px;display:flex;justify-content:space-between;font:400 22px VT323,monospace;letter-spacing:.06em;text-shadow:0 0 6px rgba(243,230,216,.45)}
+.osd .r{color:#ff5a6e}.osd .r i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#ff5a6e;margin-right:7px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+main{width:100%;max-width:460px;display:flex;flex-direction:column;gap:16px;margin-top:18px}
+.logo{display:flex;align-items:center;gap:14px;margin:6px 0 2px}
+.logo img{width:64px;height:64px;border-radius:18px;box-shadow:0 12px 30px -10px #3fbbe0;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px) rotate(-3deg)}}
+.logo b{font:400 15px VT323,monospace;letter-spacing:.14em;color:#b9a5bb;display:block}
+h1{font:400 40px/1 "Permanent Marker",cursive;margin:0;transform:rotate(-1.5deg)}
+h1 em{font-style:normal;color:#f2b66d}
+p.sub{margin:0;color:#b9a5bb;font:400 21px VT323,monospace;letter-spacing:.03em}
+.step{display:none;flex-direction:column;gap:14px;animation:roll .5s cubic-bezier(.2,1.2,.4,1) both}
+.step.on{display:flex}
+@keyframes roll{from{transform:translateY(18px);opacity:0}}
+.pick{position:relative;display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;border:1px solid #433356;background:rgba(39,29,51,.9);color:inherit;border-radius:18px;padding:20px 18px 18px;font:inherit;cursor:pointer;transition:transform .15s,border-color .15s}
+.pick:nth-of-type(1){transform:rotate(-.8deg)}.pick:nth-of-type(2){transform:rotate(.7deg)}
+.pick:active{transform:scale(.98)}
+.pick::before{content:"";position:absolute;top:-9px;left:50%;width:86px;height:18px;transform:translateX(-50%) rotate(-3deg);background:rgba(242,182,109,.55)}
+.pick:nth-of-type(2)::before{background:rgba(95,179,168,.55);transform:translateX(-50%) rotate(4deg)}
+.pick .ico{flex:none;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:#e0607e;color:#fff}
+.pick:nth-of-type(2) .ico{background:#3fbbe0}
+.pick b{display:block;font:400 26px/1.1 "Permanent Marker",cursive;margin-bottom:4px}
+.pick small{color:#cdbccf;font-size:14.5px;line-height:1.45}
+.pick .tag{display:block;margin-top:8px;font:400 17px VT323,monospace;color:#f2b66d;letter-spacing:.06em}
+svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg.s{width:18px;height:18px}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:16px;padding:17px;font:400 26px "Permanent Marker",cursive;cursor:pointer;color:#fff;background:#e0607e;box-shadow:0 6px 0 #9c3a52,0 18px 34px -12px #e0607e;transition:transform .1s,box-shadow .1s}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #9c3a52}
+.big.scan{background:#3fbbe0;box-shadow:0 6px 0 #1f7ea3,0 18px 34px -12px #3fbbe0}
+.big:disabled{opacity:.6}
+.or{display:flex;align-items:center;gap:12px;color:#8f7d92;font:400 20px VT323,monospace;letter-spacing:.1em}
+.or::before,.or::after{content:"";flex:1;height:1px;background:#433356}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font:400 18px VT323,monospace;letter-spacing:.08em;color:#b9a5bb;text-transform:uppercase}
+.box{display:flex;align-items:center;gap:10px;background:#1b1424;border:2px solid #3a2c4a;border-radius:14px;padding:0 14px;transition:border-color .15s,box-shadow .15s}
+.box:focus-within{border-color:#f2b66d;box-shadow:0 0 0 4px rgba(242,182,109,.15)}
+.box svg{color:#8f7d92;flex:none}
+.box:focus-within svg{color:#f2b66d}
+.box input{flex:1;min-width:0;border:0;background:transparent;color:#f3e6d8;font:600 17px Inter,system-ui,sans-serif;padding:15px 0;outline:none}
+.box input::placeholder{color:#6f5f74;font-weight:500}
+.box.code input{font:400 30px VT323,monospace;letter-spacing:.18em;text-transform:uppercase;padding:9px 0}
+.ts{border:1px dashed #433356;border-radius:16px;padding:0 14px}
+.ts summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 0;cursor:pointer;font-weight:700}
+.ts summary::-webkit-details-marker{display:none}
+.ts summary .ch{margin-left:auto;transition:transform .2s}
+.ts[open] summary .ch{transform:rotate(180deg)}
+.ts .in{padding:0 0 14px;display:flex;flex-direction:column;gap:8px}
+.ts .in p{margin:0;color:#b9a5bb;font-size:14px;line-height:1.45}
+.err{display:none;gap:10px;align-items:flex-start;background:rgba(224,96,126,.14);border:1px solid rgba(224,96,126,.5);color:#ffd3dc;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.45}
+.err.on{display:flex;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.back{align-self:flex-start;display:flex;align-items:center;gap:6px;border:0;background:none;color:#b9a5bb;font:400 20px VT323,monospace;letter-spacing:.06em;padding:4px 0;cursor:pointer}
+.ghost{border:1px solid #433356;background:transparent;color:#f3e6d8;border-radius:14px;padding:13px;font:700 15px Inter,sans-serif;cursor:pointer}
+.hint{color:#8f7d92;font-size:13.5px;line-height:1.5;margin:0;text-align:center}
+.conn{position:relative;width:150px;height:150px;margin:26px auto 6px;display:grid;place-items:center}.conn img{width:96px;height:96px;border-radius:26px;box-shadow:0 14px 40px -12px #3fbbe0;animation:float 3s ease-in-out infinite}
+.conn .ring{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(242,182,109,.15);border-top-color:#f2b66d;animation:sp 1.2s linear infinite}
+.conn.off .ring{animation:none;border-color:rgba(224,96,126,.4)}
+.center{text-align:center}.dots::after{content:"";animation:dots 1.4s steps(4) infinite}@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.wfail{display:flex;flex-direction:column;gap:10px}
+.spin{width:20px;height:20px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+html,body{background:#e6edf4;color:#22262e}
+body{background:#e6edf4}
+body::after{display:none}
+.logo img{box-shadow:0 8px 20px -8px rgba(31,95,134,.45)}
+h1{font:400 44px/1 "Gochi Hand",cursive;color:#1f4f6e;transform:none}
+p.sub{color:#4a5563;font:400 22px "Patrick Hand",Inter,sans-serif;letter-spacing:0}
+.pick{background:#fff;border:1px solid #d2dce7;box-shadow:0 6px 18px rgba(31,79,110,.08)}
+.pick::before{background:rgba(143,200,236,.8)}.pick:nth-of-type(2)::before{background:rgba(246,199,155,.85)}
+.pick .ico{background:#2f80c0}.pick:nth-of-type(2) .ico{background:#f2994a}
+.pick b{font:400 28px/1.1 "Gochi Hand",cursive;color:#1f4f6e}
+.pick small{color:#5f6773}
+.big{font:400 26px "Gochi Hand",cursive;background:#2f80c0;box-shadow:0 5px 0 #1d5c8f}
+.big:active{box-shadow:0 1px 0 #1d5c8f}
+.big.scan{background:#f2994a;box-shadow:0 5px 0 #c4702a}
+.or{color:#7a8594;font:400 20px "Patrick Hand",sans-serif;letter-spacing:0}.or::before,.or::after{background:#d2dce7}
+.fld label{font:400 19px "Patrick Hand",sans-serif;letter-spacing:0;color:#4a5563;text-transform:none}
+.box{background:#fff;border-color:#d2dce7}.box:focus-within{border-color:#2f80c0;box-shadow:0 0 0 4px rgba(47,128,192,.15)}
+.box svg{color:#7a8594}.box:focus-within svg{color:#2f80c0}
+.box input{color:#22262e}.box input::placeholder{color:#9aa4b1}
+.box.code input{font:700 24px Inter,sans-serif;letter-spacing:.12em}
+.ts{border-color:#c5d2df}.ts .in p{color:#5f6773}
+.err{background:#fde8ec;border-color:#f3b4c1;color:#8a2238}
+.back{color:#4a5563;font:400 20px "Patrick Hand",sans-serif;letter-spacing:0}
+.ghost{border-color:#c5d2df;color:#1f4f6e;background:#fff}
+.hint{color:#6b7480}
+.conn img{box-shadow:0 10px 26px -10px rgba(31,95,134,.5)}
+.conn .ring{border-color:rgba(47,128,192,.15);border-top-color:#2f80c0}
+.conn.off .ring{border-color:rgba(224,96,126,.45)}
+@media (orientation:landscape) and (max-height:520px){main{max-width:720px}#s-pick.on{display:grid;grid-template-columns:1fr 1fr;gap:14px}#s-pick .sub,#s-pick .hint{grid-column:1/-1}.logo img{width:48px;height:48px}h1{font-size:36px}body{padding-top:12px}}
+</style>
+</head>
+<body>
+<span id="stamp" hidden></span><span id="clock" hidden></span>
+<main>
+  <div class="logo"><img src="icon-192.png" alt=""><div><h1>WaveFlow</h1></div></div>
+  <div class="err" id="err"><svg class="i s"><use href="#i-alert"/></svg><span id="errT"></span></div>
+
+  <section class="step" id="s-pick">
+    <p class="sub">How do you want to use WaveFlow?</p>
+    <button class="pick" data-go="solo"><span class="ico"><svg class="i"><use href="#i-phone"/></svg></span><span><b>Just this phone</b><small>Everything lives on your phone. No PC needed, works anywhere, even offline.</small></span></button>
+    <button class="pick" data-go="pc"><span class="ico"><svg class="i"><use href="#i-pc"/></svg></span><span><b>Phone + PC</b><small>Syncs with WaveFlow on your PC. Encrypted over home Wi-Fi, or Tailscale when you're out.</small></span></button>
+    <p class="hint">You can switch later in Settings, This phone.</p>
+  </section>
+
+  <section class="step" id="s-wait">
+    <div class="conn"><span class="ring"></span><img src="icon-192.png" alt=""></div>
+    <p class="sub center" id="wTitle">Connecting to your PC<span class="dots"></span></p>
+    <p class="hint" id="wHosts"></p>
+    <div class="wfail" id="wFail" hidden>
+      <button class="big" data-retry><svg class="i"><use href="#i-wifi"/></svg>Try again now</button>
+      <p class="hint" id="wCount"></p>
+      <button class="ghost" data-saved><svg class="i s"><use href="#i-lock"/></svg> Open my saved copy</button>
+      <button class="ghost" data-go="pc">Change connection</button>
+    </div>
+  </section>
+
+  <section class="step" id="s-pc">
+    <button class="back" data-back><svg class="i s"><use href="#i-left"/></svg>Back</button>
+    <p class="sub">On your PC, open WaveFlow and click the Connect phone button at the top. It shows a QR code to scan.</p>
+    <button class="big scan" data-scan><svg class="i"><use href="#i-qr"/></svg>Scan QR code</button>
+    <div class="or">or type it in</div>
+    <div class="fld"><label for="home">Home Wi-Fi address</label><div class="box"><svg class="i s"><use href="#i-wifi"/></svg><input id="home" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.1.5"></div></div>
+    <div class="fld"><label for="code">Pairing code</label><div class="box code"><svg class="i s"><use href="#i-key"/></svg><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="XXXX-XXXX-XXXX"></div></div>
+    <details class="ts" id="tsBox"><summary><svg class="i s"><use href="#i-globe"/></svg>Away from home? Add Tailscale<svg class="i s ch"><use href="#i-down"/></svg></summary>
+      <div class="in"><div class="box"><svg class="i s"><use href="#i-globe"/></svg><input id="ts" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="100.101.102.103"></div>
+      <p>Install Tailscale on your PC and phone and sign in to both with the same account. The address starts with 100. and is shown on your PC.</p></div></details>
+    <button class="big" data-connect id="connect"><svg class="i"><use href="#i-lock"/></svg>Connect</button>
+    <button class="ghost" data-retry id="retry" hidden>Try again with saved addresses</button>
+    <p class="hint">Everything between your phone and PC is encrypted and locked to your PC's own key.</p>
+  </section>
+</main>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 18h.01"/></symbol>
+  <symbol id="i-pc" viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h4v4h-4"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0M12 20h.01"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><path d="M15 7a4 4 0 1 1-3.9 5H3v3h3v3h3v-3h2.1A4 4 0 0 1 15 7zM16 11h.01"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></symbol>
+</defs></svg>
+
+<script>
+const $=id=>document.getElementById(id),A=window.Android||null;
+const q=new URLSearchParams(location.search);
+let info={};try{info=A&&A.loginInfo?JSON.parse(A.loginInfo()):{}}catch(e){}
+function pad(n){return String(n).padStart(2,'0')}
+function tick(){const d=new Date();$('stamp').textContent=d.toLocaleDateString('en-US',{month:'short',day:'2-digit',year:'numeric'}).toUpperCase();$('clock').textContent=pad(d.getHours()%12||12)+':'+pad(d.getMinutes())+(d.getHours()<12?' AM':' PM')}
+tick();setInterval(tick,10000);
+function show(id){document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',s.id==='s-'+id))}
+function err(m){$('errT').textContent=m||'';$('err').classList.toggle('on',!!m);busy(false);if(m)scrollTo({top:0,behavior:'smooth'})}
+window.showErr=m=>{show('pc');err(m)};
+function busy(on){const b=$('connect');b.disabled=on;b.innerHTML=on?'<span class="spin"></span>Connecting…':'<svg class="i"><use href="#i-lock"/></svg>Connect'}
+// remember what was typed
+const KEEP=['home','ts'];KEEP.forEach(k=>{const v=localStorage.getItem('login-'+k);if(v)$(k).value=v;$(k).addEventListener('input',()=>localStorage.setItem('login-'+k,$(k).value))});
+if(info.hosts&&info.hosts.length){if(!$('home').value)$('home').value=info.hosts[0]||'';if(info.hosts[1]&&!$('ts').value)$('ts').value=info.hosts[1]}
+if($('ts').value)$('tsBox').open=true;
+if(info.hasPin)$('retry').hidden=false;
+$('code').addEventListener('input',e=>{const raw=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);e.target.value=raw.match(/.{1,4}/g)?.join('-')||''});
+let cd=null;
+window.waitTry=()=>{clearInterval(cd);$('err').classList.remove('on');$('wFail').hidden=true;document.querySelector('.conn').classList.remove('off');$('wTitle').innerHTML='Connecting to your PC<span class="dots"></span>'};
+window.waitFail=(m,secs)=>{err(m);$('wFail').hidden=false;document.querySelector('.conn').classList.add('off');$('wTitle').textContent='We can\'t find your PC right now';clearInterval(cd);let n=secs||0;const up=()=>{$('wCount').textContent=n>0?'Trying again by itself in '+n+'s':'';n--};up();cd=setInterval(()=>{if(n<0){clearInterval(cd);waitTry();return}up()},1000)};
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.hasAttribute('data-saved')){if(A&&A.openSaved)A.openSaved();return}
+  if(t.dataset.go==='solo'){if(A&&A.solo)A.solo();return}
+  if(t.dataset.go==='pc'){show('pc');err('');return}
+  if(t.hasAttribute('data-back')){show('pick');err('');return}
+  if(t.hasAttribute('data-scan')){err('');if(A&&A.scan)A.scan();return}
+  if(t.hasAttribute('data-retry')){waitTry();if(A&&A.retry)A.retry();return}
+  if(t.hasAttribute('data-connect')){const cl=v=>v.trim().replace(/^\w+:\/\//,'').replace(/[\/?#].*$/,'').replace(/:\d+$/,''),h=cl($('home').value),ts=cl($('ts').value),c=$('code').value.trim();
+    if(!h&&!ts){err('Type your PC\'s Wi-Fi or Tailscale address, or scan the QR code.');$('home').focus();return}
+    if(c.replace(/-/g,'').length!==12&&!info.hasPin){err('The pairing code is 12 letters and numbers, like AB12-CD34-EF56.');$('code').focus();return}
+    busy(true);err('');if(A&&A.pair)A.pair(h,ts,c)}});
+const st0=q.get('s');show(st0==='wait'?'wait':st0==='pc'||info.mode==='pc'?'pc':'pick');
+if(st0==='wait'){let w={};try{w=A&&A.waitState?JSON.parse(A.waitState()):{}}catch(e){}if(w.hosts&&w.hosts.length)$('wHosts').textContent='Trying '+w.hosts.join(' then ')+' (encrypted)';if(w.fail)waitFail(w.fail,5)}
+if(q.get('m'))err(q.get('m'));
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WaveFlow, the upload planner for creators</title>
+<meta name="description" content="Plan your shorts and videos, see how many uploads are left today and get reminded until they're done. For Windows, Android and iPhone.">
+<meta property="og:title" content="WaveFlow">
+<meta property="og:description" content="See how many uploads are left today, on your PC and your phone.">
+<meta property="og:image" content="https://opsecbrowser.github.io/waveflow/img/share.png">
+<meta name="theme-color" content="#173f5a">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:Gochi;src:url(fonts/gochi.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Inter;font-weight:100 900;src:url(fonts/inter.woff2) format('woff2');font-display:swap}
+:root{color-scheme:light;--deep:#173f5a;--bay:#2a6f97;--sun:#f7a14b;--ink:#12283a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:Gochi,'Comic Sans MS',cursive;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,6.2vw,76px)}
+h2{font-size:clamp(34px,4.4vw,54px)}
+h3{font-size:28px}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.in{max-width:1180px;margin:auto;padding-inline:max(20px,4vw)}
+nav{display:flex;align-items:center;gap:22px;padding-block:18px;color:#fff}
+nav a{text-decoration:none;padding:10px 0}
+nav a:hover{text-decoration:underline}
+nav .logo{font:30px Gochi,cursive;display:flex;align-items:center;gap:10px;margin-right:auto}
+nav img{width:38px;border-radius:9px}
+.hero{position:relative;background:var(--deep);color:#fff;overflow:hidden}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative}
+.say{padding:clamp(20px,4vw,56px) 0 clamp(28px,4vw,48px);max-width:720px}
+.say p{font-size:19px;margin:18px 0 26px;max-width:46ch}
+.get{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:12px 26px;border-radius:14px;background:var(--sun);color:#2b1502;font-weight:700;text-decoration:none;box-shadow:0 4px 0 #b9641b}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b9641b}
+.get .alt{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-underline-offset:4px}
+.shots{position:relative;padding-bottom:0;margin-bottom:-60px}
+.shots .pc{width:86%;border-radius:12px 12px 0 0;box-shadow:0 -6px 40px #0a203055;border:6px solid #0f2737;border-bottom:0}
+.shots .ph{position:absolute;right:max(20px,4vw);bottom:0;width:24%;border:6px solid #0f2737;border-bottom:0;border-radius:26px 26px 0 0;rotate:2deg;translate:0 14px}
+.what{padding-block:clamp(56px,8vw,110px)}
+.what h2{max-width:16ch;margin-bottom:34px}
+.what dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:30px 64px;margin:0}
+dt{font:27px/1.1 Gochi,cursive;color:#1d5c81;margin-bottom:6px}
+dd{margin:0;max-width:52ch}
+.looks{background:var(--sun);color:#2b1502;padding-block:clamp(48px,6vw,84px)}
+.looks p{margin:12px 0 30px}
+.strip{display:flex;gap:22px;overflow-x:auto;padding:10px max(20px,calc((100vw - 1180px)/2 + 4vw)) 26px;scroll-snap-type:x proximity}
+.strip figure{flex:none;width:210px;margin:0;scroll-snap-align:center;background:#fff;padding:10px 10px 0;box-shadow:0 6px 14px #6b330a55}
+.strip figure:nth-child(odd){rotate:-1.4deg}
+.strip figure:nth-child(even){rotate:1.2deg}
+figcaption{font:22px/1 Gochi,cursive;text-align:center;padding:14px 0 16px}
+.dl{background:var(--deep);color:#fff;padding-block:clamp(56px,8vw,100px)}
+.plat{display:grid;grid-template-columns:230px 1fr auto;gap:12px 40px;align-items:start;padding-block:34px;border-bottom:1px solid #ffffff33}
+.plat:last-of-type{border:0}
+.plat ol{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.plat small{display:block;font-size:15px;margin-top:10px;color:#cfe4f0;max-width:60ch}
+footer{background:#0f2c40;color:#dcebf4;padding-block:30px;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 28px}
+footer p{margin-right:auto}
+@media(max-width:760px){
+ nav a:not(.logo):not(.keep){display:none}
+ .shots .pc{width:100%;margin-left:0}
+ .shots .ph{width:34%}
+ .plat{grid-template-columns:1fr}
+ .plat .btn{justify-self:start;margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173f5a"/><stop offset=".42" stop-color="#2f7ea6"/><stop offset=".68" stop-color="#f3a765"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98261"/><stop offset=".3" stop-color="#2a6f97"/><stop offset="1" stop-color="#143a53"/></linearGradient>
+<linearGradient id="beam"><stop offset="0" stop-color="#ffe9bd" stop-opacity="0"/><stop offset="1" stop-color="#ffe9bd" stop-opacity=".55"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h1440v900H0z"/>
+<circle cx="1010" cy="470" r="64" fill="#ffd9a0"/>
+<path fill="#ffc68c" opacity=".5" d="M1130 330q70-26 150-6 60-16 120 14v14h-300q4-14 30-22z"/>
+<path fill="#5f7f95" d="M0 470q120-46 250-30 130-40 260 6 110 6 190 44v20H0z"/>
+<path fill="url(#sea)" d="M0 500h1440v400H0z"/>
+<path fill="#ffdcab" opacity=".75" d="M930 512h160v6H930zM955 530h118v5H955zM915 550h170v5H915zM975 572h84v5h-84zM940 596h130v4H940z"/>
+<g transform="translate(-130)"><path fill="#1f4a5f" d="M1600 380h-160q-70-14-120 2-70 4-104 40-50 16-66 52-52 20-70 66-30 22-28 60 8 26 60 30h488z"/>
+<path fill="#163647" d="M1600 470h-160q-90 6-140 50-70 16-90 62-40 10-52 48h442z"/>
+<g><path fill="#f4f8fb" d="M1258 214h52l14 178h-80z"/><path fill="#c6d6e1" d="M1290 214h20l14 178h-30z"/><path fill="#d2553c" d="M1254.500 258h59l3.200 40h-65.500zM1248 338h72l3 38h-78z"/><path fill="#a23d29" d="M1291 258h22.500l3.200 40H1292zM1292 338h28l3 38h-30z"/><path fill="#12303f" d="M1248 204h72v12h-72zM1262 166h44v38h-44z"/><path fill="#ffe3a8" d="M1268 172h32v28h-32z"/><path fill="#d2553c" d="M1256 168q28-38 56 0z"/></g>
+<path fill="url(#beam)" d="M1268 178 760 92v96l508 8z"/></g>
+<g fill="none" stroke="#f4f8fb" stroke-width="4" stroke-linecap="round"><path d="M900 300q14-14 24 0 12-14 26-2M930 336q10-10 18 0 9-10 19-1"/></g>
+</svg>
+<div class="in">
+<nav><a class="logo" href="./"><img src="icon.png" alt="" width="38" height="38">WaveFlow</a><a href="#what">What it does</a><a href="#looks">Themes</a><a href="https://github.com/OpsecBrowser/waveflow">GitHub</a><a class="keep" href="#download">Download</a></nav>
+<div class="say">
+<h1>Know how many uploads are left today</h1>
+<p>WaveFlow plans your shorts and videos from idea to upload, keeps count on your PC and phone, and nudges you until the day is done.</p>
+<div class="get" id="get">
+<a class="btn" data-p="win" href="https://github.com/OpsecBrowser/waveflow/releases/latest/download/WaveFlow-Setup.exe">Download for Windows</a>
+<a class="alt" data-p="and" href="https://github.com/OpsecBrowser/waveflow/releases/latest/download/WaveFlow.apk">Get the Android app</a>
+<a class="alt" data-p="ios" href="#iphone">Use it on iPhone</a>
+</div>
+</div>
+<div class="shots"><img class="pc" src="img/pc.webp" width="1860" height="1200" alt="WaveFlow on a PC showing one upload left today and the next step for each short"><img class="ph" src="img/phone-bay.webp" width="585" height="1266" alt="The same day on a phone"></div>
+</div>
+</header>
+<main>
+<section class="what" id="what"><div class="in">
+<h2>One look, and you know what to do next</h2>
+<dl>
+<div><dt>A number to get to zero</dt><dd>Set goals per day, week or month for each channel. Today shows what's left and the exact step you stopped at.</dd></div>
+<div><dt>Every step of every video</dt><dd>Tick off idea, script, film, edit, thumbnail and upload. Shot lists, notes and a stopwatch sit on the same card.</dd></div>
+<div><dt>Reminders that check up on you</dt><dd>Pick how often you want a nudge. Check-ins ask what's holding you up, and they stop once the day's uploads are in.</dd></div>
+<div><dt>A way out of the backlog</dt><dd>Missed a week? Spread what you owe over the coming days, or paste finished links and WaveFlow fills in the gaps.</dd></div>
+<div><dt>Inspiration in one place</dt><dd>Follow the channels you learn from, save links from your phone's Share menu and turn them into your next idea.</dd></div>
+<div><dt>Your data stays with you</dt><dd>No account needed. Your plans live on your own devices, and the PC and Android apps sync straight to each other over an encrypted connection.</dd></div>
+</dl>
+</div></section>
+<section class="looks" id="looks">
+<div class="in"><h2>Pick the look you'll want to open every day</h2><p>Seven themes come built in. You can also make your own with your colours and a wallpaper.</p></div>
+<div class="strip" tabindex="0" aria-label="Theme screenshots">
+<figure><img loading="lazy" src="img/phone-bay.webp" width="585" height="1266" alt=""><figcaption>Journal</figcaption></figure>
+<figure><img loading="lazy" src="img/phone-lostrec.webp" width="585" height="1266" alt=""><figcaption>Camcorder</figcaption></figure>
+<figure><img loading="lazy" src="img/phone-block.webp" width="585" height="1266" alt=""><figcaption>Blockcraft</figcaption></figure>
+<figure><img loading="lazy" src="img/phone-instant.webp" width="585" height="1266" alt=""><figcaption>Polaroid</figcaption></figure>
+<figure><img loading="lazy" src="img/phone-clapper.webp" width="585" height="1266" alt=""><figcaption>Clapper</figcaption></figure>
+<figure><img loading="lazy" src="img/phone-term.webp" width="585" height="1266" alt=""><figcaption>Terminal</figcaption></figure>
+<figure><img loading="lazy" src="img/phone-m3.webp" width="585" height="1266" alt=""><figcaption>Expressive</figcaption></figure>
+</div>
+</section>
+<section class="dl" id="download"><div class="in">
+<h2>Get WaveFlow</h2>
+<div class="plat"><h3>Windows</h3><div><ol><li>Run the setup file. It installs just for you, with no admin password.</li><li>Open WaveFlow from your desktop.</li></ol><small>Windows may say it doesn't recognise the app, because it isn't signed with a paid certificate. Choose More info, then Run anyway.</small></div><a class="btn" href="https://github.com/OpsecBrowser/waveflow/releases/latest/download/WaveFlow-Setup.exe">Download setup</a></div>
+<div class="plat"><h3>Android</h3><div><ol><li>Open the APK and allow your browser to install it.</li><li>Use it by itself, or scan the code in the PC app to sync both.</li></ol><small>Needs Android 8 or newer. When there's an update, the app offers it to you.</small></div><a class="btn" href="https://github.com/OpsecBrowser/waveflow/releases/latest/download/WaveFlow.apk">Download APK</a></div>
+<div class="plat" id="iphone"><h3>iPhone</h3><div><ol><li>Open the web app in Safari.</li><li>Tap Share, then Add to Home Screen.</li></ol><small>It opens full screen, works offline and updates itself. Reminders and PC sync are only in the Android and Windows apps for now.</small></div><a class="btn" href="app/">Open the web app</a></div>
+</div></section>
+</main>
+<footer><div class="in"><p>WaveFlow isn't connected to YouTube, Instagram, TikTok or any game.</p><a href="https://github.com/OpsecBrowser/waveflow/releases">All versions</a><a href="https://github.com/OpsecBrowser/waveflow/issues">Report a problem</a></div></footer>
+<script>
+{
+  // Put the button for this device first.
+  const ua=navigator.userAgent,p=/Android/i.test(ua)?'and':/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?'ios':'win';
+  if(p!=='win'){const g=document.getElementById('get'),a=g.querySelector('[data-p="'+p+'"]');g.querySelector('.btn').className='alt';a.className='btn';g.prepend(a)}
+}
+</script>
+</body>
+</html>
